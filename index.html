@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risal Ariansyah - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">My Skill</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO / DASHBOARD -->
+    <section class="hero" id="home">
+      <img src="hero/risal.jpg" alt="placeholder" />
+      <div class="hero-text">
+        <h1 class="typing" data-text='["Risal Ariansyah"]'></h1>
+        <p>Mahasiswa Teknik Informatika Semester 5 - Kelas A</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+      <div class="about-card">
+        <h2>About Me</h2>
+        <p>Saya adalah seorang mahasiswa Teknik Informatika yang memiliki ketertarikan dalam dunia pengembangan web, terutama di bidang Front-End Development dan Back-End-Web Development. Saya suka membuat tampilan website yang modern, clean, dan interaktif. Alumni SMA NEGERI 1 SELAYAR angkatan 2021, Jurusan Bahasa dan Budaya</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills" id="skills">
+      <h2>My Skills</h2>
+      <div class="skill-list">
+        <div class="skill-item"><img src="skill/html-5.png" alt="HTML" /></div>
+        <div class="skill-item"><img src="skill/css-3.png" alt="CSS" /></div>
+        <div class="skill-item"><img src="skill/js.png" alt="JS" /></div>
+        <div class="skill-item"><img src="skill/php.png" alt="PHP" /></div>
+      </div>
+      
+    </section>
+
+ 
+ 
+       <footer style="text-align: center; padding: 20px; opacity: 0.7; font-size: 14px">© 2025 | arianss company</footer>
+  </body>
+  <script>
+    
+  const typingElement = document.querySelector(".typing");
+  const texts = JSON.parse(typingElement.getAttribute("data-text"));
+
+  let idx = 0;
+  let charIdx = 0;
+  let deleting = false;
+
+  function type() {
+    const current = texts[idx];
+    const displayed = current.substring(0, charIdx);
+    typingElement.textContent = displayed;
+
+    if (!deleting && charIdx < current.length) {
+      charIdx++;
+      setTimeout(type, 120);
+    } else if (deleting && charIdx > 0) {
+      charIdx--;
+      setTimeout(type, 60);
+    } else {
+      deleting = !deleting;
+      if (!deleting) idx = (idx + 1) % texts.length;
+      setTimeout(type, 700);
+    }
+  }
+
+  type();
+
+   const aboutCard = document.querySelector('.about-card');
+
+  window.addEventListener('scroll', () => {
+    const rect = aboutCard.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      aboutCard.classList.add('show');
+    }
+  });
+</script>
+
+  </script>
+</html>
